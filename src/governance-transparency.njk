@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Governance & Transparency
+permalink: /governance-transparency/
+description: Governance and financial transparency at Bountiful STEM Educational Foundation, a U.S. 501(c)(3) nonprofit.
+---
+{% set heroEyebrow = "About Us" %}
+{% set heroTitle = "Governance & transparency" %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container container-narrow prose">
+    <p class="lede">Bountiful STEM Educational Foundation is a U.S.-based 501(c)(3) nonprofit organization, established in Utah in 2021. See our <a href="/donation-policy/">Donation Policy</a> for how gifts are received and used.</p>
+    <h2>Documents</h2>
+    <ul>
+      {%- for r in site.resources %}
+      <li><a href="https://drive.google.com/file/d/{{ r.driveId }}/view" rel="noopener" target="_blank">{{ r.title }}</a></li>
+      {%- endfor %}
+    </ul>
+    <h2>Leadership</h2>
+    <p>The foundation is guided by a volunteer board and leadership team. <a href="/our-leadership/">Meet our leadership</a>.</p>
+    <h2>Policies</h2>
+    <ul>
+      <li><a href="/donation-policy/">Donation Policy</a></li>
+      <li><a href="/terms-conditions/">Terms &amp; Conditions</a></li>
+      <li><a href="/cookie-policy/">Cookie Policy</a></li>
+    </ul>
+    <p>Questions about our governance or finances? Email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</section>

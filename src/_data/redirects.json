@@ -1,0 +1,18 @@
+[
+  { "from": "/contact-us-1/", "to": "/contact/" },
+  { "from": "/provo-city-school-district-2/", "to": "/provo-city-district/" },
+  { "from": "/category/impact/", "to": "/news-stories/" },
+  { "from": "/category/usa/", "to": "/united-states/" },
+  { "from": "/category/africa/", "to": "/africa/" },
+  { "from": "/events/list/", "to": "/events/" },
+  { "from": "/events/month/", "to": "/events/" },
+  { "from": "/events/today/", "to": "/events/" },
+  { "from": "/events/category/campaigns/", "to": "/events/" },
+  { "from": "/shop/", "to": "/donate/" },
+  { "from": "/cart/", "to": "/donate/" },
+  { "from": "/checkout/", "to": "/donate/" },
+  { "from": "/my-account/", "to": "/donate/" },
+  { "from": "/donor-dashboard/", "to": "/donate/" },
+  { "from": "/donation-confirmation/", "to": "/donate/" },
+  { "from": "/donation-failed/", "to": "/donate/" }
+]

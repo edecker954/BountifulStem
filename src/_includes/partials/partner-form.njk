@@ -1,0 +1,19 @@
+{# Submissions are emailed via the service in site.formAction (FormSubmit by default). #}
+<form class="form-card" action="{{ site.formAction }}" method="POST">
+  <h2>{{ formTitle or "Partner with us" }}</h2>
+  <p class="meta" data-form-success hidden style="color:var(--blue);font-weight:600">Thank you! Your message has been sent. We’ll be in touch soon.</p>
+  <input type="hidden" name="_subject" value="{{ formSubject or 'New partnership inquiry from bountifulstem.org' }}">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="{{ site.url }}{{ page.url }}?sent=1#partner-form">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="form-grid">
+    <div class="field full"><label for="org">Company / Organization Name{% if not generalForm %} <span class="req">*</span>{% endif %}</label><input id="org" name="Organization"{% if not generalForm %} required{% endif %} autocomplete="organization"></div>
+    {% if not generalForm %}<div class="field full"><label for="web">Company / Organization Website</label><input id="web" name="Website" type="url" placeholder="https://"></div>
+{% endif %}    <div class="field"><label for="fn">First Name <span class="req">*</span></label><input id="fn" name="First name" required autocomplete="given-name"></div>
+    <div class="field"><label for="ln">Last Name <span class="req">*</span></label><input id="ln" name="Last name" required autocomplete="family-name"></div>
+    <div class="field"><label for="em">Email <span class="req">*</span></label><input id="em" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="ph">Phone Number{% if not generalForm %} <span class="req">*</span>{% endif %}</label><input id="ph" name="Phone" type="tel"{% if not generalForm %} required{% endif %} autocomplete="tel"></div>
+    <div class="field full"><label for="msg">{{ "How can we help?" if generalForm else "Partnership Proposal Details" }} <span class="req">*</span></label><textarea id="msg" name="Proposal" required></textarea></div>
+    <div class="full"><button class="btn btn-primary btn-block" type="submit">Send</button></div>
+  </div>
+</form>

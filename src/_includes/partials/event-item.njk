@@ -1,0 +1,8 @@
+<article class="event-item">
+  <div class="event-date"><span>{{ e.data.start | readableDate | truncate(3, true, "") }}</span><b>{{ e.data.start.slice(8, 10) }}</b><span>{{ e.data.start.slice(0, 4) }}</span></div>
+  {% if e.data.image %}<img src="{{ e.data.image }}" alt="" loading="lazy">{% endif %}
+  <div>
+    <h3><a href="{{ e.url }}">{{ e.data.title }}</a></h3>
+    <p>{% if e.data.venue %}{{ e.data.venue }}{% if e.data.country %}, {{ e.data.country }}{% endif %} · {% endif %}{{ e.data.start | readableDate }}{% if (e.data.end | readableDate) != (e.data.start | readableDate) %} – {{ e.data.end | readableDate }}{% endif %}</p>
+  </div>
+</article>

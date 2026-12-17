@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: News & Stories
+pagination:
+  data: collections.news
+  size: 9
+  alias: posts
+permalink: "/news-stories/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+description: News and stories from Bountiful STEM Educational Foundation's STEM programs in Ghana and beyond.
+---
+{% set heroEyebrow = "News & Stories" %}
+{% set heroTitle = "Stories from the field" %}
+{% set heroText = "Computer donations, STEM Centers of Excellence, robotics competitions, and the students and teachers behind them." %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container">
+    <div class="grid-3">
+      {%- for post in posts %}
+      {% include "partials/post-card.njk" %}
+      {%- endfor %}
+    </div>
+    {% if pagination.pages.length > 1 %}
+    <nav class="pagination" aria-label="Pages">
+      {%- for href in pagination.hrefs %}
+      <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ loop.index }}</a>
+      {%- endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</section>

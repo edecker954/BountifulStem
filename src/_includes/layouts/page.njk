@@ -1,0 +1,10 @@
+---
+layout: base.njk
+---
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container container-narrow prose">
+    {% if updated %}<p class="meta">Last updated {{ updated | readableDate }}</p>{% endif %}
+    {{ content | safe }}
+  </div>
+</section>

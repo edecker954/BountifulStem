@@ -1,0 +1,31 @@
+---
+layout: base.njk
+title: Our Leadership
+permalink: /our-leadership/
+description: Meet the board and leadership team of Bountiful STEM Educational Foundation.
+---
+{% set heroEyebrow = "About Us" %}
+{% set heroTitle = "Our leadership" %}
+{% set heroText = "The volunteers, educators, and professionals guiding Bountiful STEM Educational Foundation’s mission." %}
+{% include "partials/page-hero.njk" %}
+
+<section class="section">
+  <div class="container team-grid">
+    {%- for person in collections.leadership %}
+    {%- if person.url %}
+    <a class="team-card" href="{{ person.url }}">
+      <img src="{{ person.data.photo }}" alt="Portrait of {{ person.data.name }}" loading="lazy" width="384" height="388">
+      <h3>{{ person.data.name }}</h3>
+      <span>Read bio →</span>
+    </a>
+    {%- else %}
+    <div class="team-card">
+      <img src="{{ person.data.photo }}" alt="" loading="lazy" width="384" height="388">
+      <h3>{{ person.data.name }}</h3>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+<div class="bg-soft">{% include "partials/partner-logos.njk" %}</div>

@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+{% set heroEyebrow = "Programs · " + region %}{% set heroImage = image %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container program-layout">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+    <aside class="program-aside">
+      <div class="aside-card">
+        <h2>Support this program</h2>
+        <p>Your gift helps us donate laptops, equip labs, expand robotics programs, and train teachers.</p>
+        <a class="btn btn-accent btn-block" href="/donate/">Donate</a>
+        <a class="btn btn-outline btn-block" href="/partners/">Partner with us</a>
+      </div>
+      <div class="aside-card">
+        <h2>More programs</h2>
+        <ul class="aside-links">
+          {%- for p in collections.programs %}{% if p.url != page.url %}
+          <li><a href="{{ p.url }}">{{ p.data.title }}</a> <span>{{ p.data.region }}</span></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

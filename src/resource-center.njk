@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Resource Center
+permalink: /resource-center/
+description: Reports and documents from Bountiful STEM Educational Foundation.
+---
+{% set heroEyebrow = "Resource Center" %}
+{% set heroTitle = "Reports & documents" %}
+{% set heroText = "Our tax-exempt status, program reports, and other resources." %}
+{% include "partials/page-hero.njk" %}
+<section class="section">
+  <div class="container container-wide">
+    {%- for r in site.resources %}
+    <div class="resource">
+      <div class="resource-head">
+        <div><h3>{{ r.title }}</h3><p>{{ r.summary }}</p></div>
+        <a class="btn btn-outline" href="https://drive.google.com/file/d/{{ r.driveId }}/view" rel="noopener" target="_blank">Open PDF</a>
+      </div>
+      <iframe src="https://drive.google.com/file/d/{{ r.driveId }}/preview" title="{{ r.title }}" loading="lazy" allow="autoplay"></iframe>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+<div class="bg-soft">{% include "partials/partner-logos.njk" %}</div>

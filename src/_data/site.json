@@ -1,0 +1,52 @@
+{
+  "name": "Bountiful STEM Educational Foundation",
+  "shortName": "Bountiful STEM",
+  "url": "https://bountifulstem.org",
+  "description": "Bountiful STEM Educational Foundation is a U.S.-based 501(c)(3) nonprofit transforming lives through equitable access to STEM, robotics, AI, coding, and computer science education.",
+  "logo": "/images/2026/10/logo-removebg-preview-300x300-1.png",
+  "email": "info@bountifulstem.org",
+  "phone": "+233 (0) 55 819 81614",
+  "phoneHref": "+233558198161",
+  "address": "Weija, Accra, Ghana",
+  "donorbox": "https://donorbox.org/embed/bountiful-stem-contributions",
+  "formAction": "https://formsubmit.co/info@bountifulstem.org",
+  "socials": [
+    { "name": "Facebook", "icon": "facebook", "url": "https://web.facebook.com/BStemEdu.foundation/" },
+    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/bountiful_stem_foundation/" },
+    { "name": "X (Twitter)", "icon": "x", "url": "https://x.com/FoundationBse" },
+    { "name": "YouTube", "icon": "youtube", "url": "https://www.youtube.com/channel/UCxgNbbe1tUIkeO91cFodcOg" }
+  ],
+  "nav": [
+    { "title": "Home", "url": "/" },
+    { "title": "About Us", "url": "/about-us/", "children": [
+      { "title": "About Us", "url": "/about-us/" },
+      { "title": "Partners", "url": "/partners/" },
+      { "title": "Our Leadership", "url": "/our-leadership/" },
+      { "title": "Governance / Transparency", "url": "/governance-transparency/" }
+    ]},
+    { "title": "Programs", "url": "/united-states/", "children": [
+      { "title": "United States", "url": "/united-states/", "heading": true },
+      { "title": "Timpanogos Elementary School", "url": "/timpanogos-elementary-school/" },
+      { "title": "Utah Valley Refugee Center", "url": "/utah-valley-refugee-center/" },
+      { "title": "Dreamers Wish Foundation", "url": "/dreamers-wish-foundation/" },
+      { "title": "Provo City District", "url": "/provo-city-district/" },
+      { "title": "Africa", "url": "/africa/", "heading": true },
+      { "title": "Ghana", "url": "/ghana/" },
+      { "title": "Mozambique – Beira", "url": "/mozambique-beira/" }
+    ]},
+    { "title": "News & Stories", "url": "/news-stories/" },
+    { "title": "Events", "url": "/events/" },
+    { "title": "Competitions", "url": "/competitions/" },
+    { "title": "Resource Center", "url": "/resource-center/" }
+  ],
+  "partners": [
+    { "name": "Bountiful STEM partner", "logo": "/images/2026/10/partner-1.png" },
+    { "name": "Bountiful Technologies", "logo": "/images/2026/10/partner-2.png" },
+    { "name": "Goethe-Institut", "logo": "/images/2026/10/partner-3.png" },
+    { "name": "Dreamers Wish Foundation", "logo": "/images/2026/10/partner-4.jpg" }
+  ],
+  "resources": [
+    { "title": "IRS 501(c)(3) Determination Letter", "summary": "Bountiful STEM Educational Foundation's tax-exempt status determination.", "driveId": "1ecQIWu_YlyAW6H4HTap8_lkn3BwiQfjC" },
+    { "title": "Timpanogos Elementary School STEM Summer Camp Report (2025)", "summary": "Results and highlights from our STEM summer camp with Provo City School District.", "driveId": "1OkW1cOIak0bKZabgaJfhHeqSUERCx0Nj" }
+  ]
+}

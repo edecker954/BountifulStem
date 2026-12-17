@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+<article>
+  <header class="article-hero">
+    <div class="container container-narrow">
+      <p class="eyebrow"><a href="/events/">Events</a></p>
+      <h1>{{ title }}</h1>
+      <p class="meta">
+        {{ start | readableDate }}{% if (end | readableDate) != (start | readableDate) %} – {{ end | readableDate }}{% endif %}
+        {% if not allDay %} · {{ start | eventTime }} – {{ end | eventTime }}{% endif %}
+        {% if venue %} · {{ venue }}{% if country %}, {{ country }}{% endif %}{% endif %}
+      </p>
+    </div>
+  </header>
+  {% if image %}<div class="container container-narrow article-image"><img src="{{ image }}" alt=""></div>{% endif %}
+  <div class="section section-flush-top">
+    <div class="container container-narrow prose">
+      {{ content | safe }}
+      <p><a href="/events/">← All events</a></p>
+    </div>
+  </div>
+</article>

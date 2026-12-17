@@ -1,0 +1,60 @@
+<section class="footer-cta">
+  <div class="container footer-cta-inner">
+    <div>
+      <p class="eyebrow eyebrow-light">Get in touch</p>
+      <h2>We’d love to hear from you</h2>
+      <p>We’re here to listen, support, and collaborate. Whether it’s a simple question or a partnership idea, don’t hesitate to reach out.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-light" href="/contact/">Contact us</a>
+      <a class="btn btn-accent" href="/donate/">Donate</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-footer" href="/">
+        <img src="{{ site.logo }}" alt="" width="56" height="56" loading="lazy">
+        <span class="brand-name"><span>Bountiful <strong>STEM</strong></span><small>Educational Foundation</small></span>
+      </a>
+      <p>A U.S.-based 501(c)(3) nonprofit expanding equitable access to STEM, robotics, AI, coding, and computer science education.</p>
+      <ul class="socials">
+        {%- for s in site.socials %}
+        <li><a href="{{ s.url }}" rel="noopener" target="_blank" aria-label="{{ s.name }}">{% include "partials/icon-" + s.icon + ".njk" %}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/about-us/">About Us</a></li>
+        <li><a href="/united-states/">Programs</a></li>
+        <li><a href="/news-stories/">News &amp; Stories</a></li>
+        <li><a href="/events/">Events</a></li>
+        <li><a href="/partners/">Partners</a></li>
+        <li><a href="/donate/">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        <li><a href="/terms-conditions/">Terms &amp; Conditions</a></li>
+        <li><a href="/donation-policy/">Donation Policy</a></li>
+        <li><a href="/governance-transparency/">Governance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Stay connected</h3>
+      <ul class="contact-list">
+        <li><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></li>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li>{{ site.address }}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ build.year }} {{ site.name }}. All rights reserved.</p>
+  </div>
+</footer>

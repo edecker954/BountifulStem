@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: Partners
+permalink: /partners/
+description: Partner with Bountiful STEM Educational Foundation to drive STEM innovation, cultivate future talent, and share resources.
+---
+{% set heroEyebrow = "Collaboration for impact" %}
+{% set heroTitle = "Our strategic partners" %}
+{% set heroText = "Fostering groundbreaking innovation through cross-disciplinary synergy. We unite leading research institutions, technology pioneers, and forward-thinking enterprises in STEM to cultivate sustainable ecosystems and inspire future innovators." %}
+{% include "partials/page-hero.njk" %}
+
+<section class="section">
+  <div class="container">
+    <div class="gallery">
+      <img src="/images/2026/10/img-2-resize.jpg" alt="" loading="lazy">
+      <img src="/images/2026/10/img-4-resize.jpg" alt="" loading="lazy">
+      <img src="/images/2026/10/img-5-resize.jpg" alt="" loading="lazy">
+      <img src="/images/2026/10/img-6-resize.jpg" alt="" loading="lazy">
+      <img src="/images/2026/10/img-3-resize.jpg" alt="" loading="lazy" style="grid-column:span 2">
+    </div>
+  </div>
+</section>
+
+<section class="bg-soft">
+  <div class="container section-head center" style="padding-top:56px;margin-bottom:0">
+    <h2>Trusted by leading organizations</h2>
+  </div>
+  {% set logosHeading = "Collaborating with institutions and industry pioneers to shape STEM solutions." %}
+  {% include "partials/partner-logos.njk" %}
+</section>
+
+<section class="section" id="partner-form">
+  <div class="container split align-start">
+    <div>
+      <p class="eyebrow">Partner with us</p>
+      <h2>Let’s build the future together</h2>
+      <p class="lede">Join our collaborative ecosystem to drive STEM innovation, cultivate future talent, and share ground-breaking resources. Together, we can create scalable impact.</p>
+      <ul class="checklist">
+        <li><strong>Mentorship:</strong> Inspire the next generation of STEM leaders.</li>
+        <li><strong>Sponsorship:</strong> Support high-impact events and research initiatives.</li>
+        <li><strong>Resource Sharing:</strong> Access and co-create advanced technical curricula.</li>
+      </ul>
+      <a class="btn btn-accent" href="/donate/">Donate now</a>
+    </div>
+    {% include "partials/partner-form.njk" %}
+  </div>
+</section>

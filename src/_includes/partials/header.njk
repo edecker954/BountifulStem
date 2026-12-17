@@ -1,0 +1,34 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="{{ site.name }} home">
+      <img src="{{ site.logo }}" alt="" width="56" height="56">
+      <span class="brand-name"><span>Bountiful <strong>STEM</strong></span><small>Educational Foundation</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        {%- for item in site.nav %}
+        {%- set active = item | navActive(page.url) %}
+        <li class="nav-item{% if item.children %} has-children{% endif %}">
+          {%- if item.children %}
+          <button class="nav-link sub-toggle{% if active %} is-active{% endif %}" aria-expanded="false">{{ item.title }}<svg aria-hidden="true" viewBox="0 0 12 12" width="10" height="10"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <ul class="subnav">
+            {%- for c in item.children %}
+            <li><a href="{{ c.url }}" class="{% if c.heading %}sub-heading{% endif %}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- else %}
+          <a class="nav-link{% if active %} is-active{% endif %}" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="/contact/">Contact</a>
+        <a class="btn btn-accent" href="/donate/">Donate</a>
+      </div>
+    </nav>
+  </div>
+</header>

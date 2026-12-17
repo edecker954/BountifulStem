@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Events
+permalink: /events/
+description: Upcoming and past events from Bountiful STEM Educational Foundation.
+---
+{% set heroEyebrow = "Events" %}
+{% set heroTitle = "Events" %}
+{% set heroText = "Summits, teacher training, workshops, and competitions." %}
+{% include "partials/page-hero.njk" %}
+{% set upcoming = [] %}{% set past = [] %}
+{% for e in collections.events %}{% if e.data.start | isUpcoming %}{% set upcoming = (upcoming.push(e), upcoming) %}{% else %}{% set past = (past.push(e), past) %}{% endif %}{% endfor %}
+<section class="section">
+  <div class="container container-wide">
+    <h2>Upcoming events</h2>
+    {% if upcoming.length %}
+    <div class="event-list">{% for e in upcoming | reverse %}{% include "partials/event-item.njk" %}{% endfor %}</div>
+    {% else %}
+    <p class="empty-note">There are no upcoming events right now. Follow us on <a href="https://web.facebook.com/BStemEdu.foundation/" rel="noopener">Facebook</a> or check back soon.</p>
+    {% endif %}
+    {% if past.length %}
+    <h2 style="margin-top:64px">Past events</h2>
+    <div class="event-list">{% for e in past %}{% include "partials/event-item.njk" %}{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>

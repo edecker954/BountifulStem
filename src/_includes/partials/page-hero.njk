@@ -1,6 +1,6 @@
 {# Simple page banner. Vars: heroTitle, heroEyebrow, heroText, heroImage #}
 <section class="page-hero{% if heroImage %} has-image{% endif %}">
-  {% if heroImage %}<img class="page-hero-bg" src="{{ heroImage }}" alt="" fetchpriority="high">{% endif %}
+  {% if heroImage %}<img class="page-hero-bg" src="{{ heroImage }}" alt="" fetchpriority="high" loading="eager" sizes="100vw">{% endif %}
   <div class="container page-hero-inner">
     {% if heroEyebrow %}<p class="eyebrow eyebrow-light">{{ heroEyebrow }}</p>{% endif %}
     <h1>{{ heroTitle or title }}</h1>

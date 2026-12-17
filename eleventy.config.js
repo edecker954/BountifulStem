@@ -1,10 +1,22 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 export default function (eleventyConfig) {
   // Rewrites absolute URLs (/about-us/, /images/...) when the site is served
   // from a subfolder, e.g. https://<user>.github.io/BountifulStem/ before the
   // custom domain is connected. PATH_PREFIX is set by the deploy workflow.
   eleventyConfig.addPlugin(HtmlBasePlugin);
+
+  // Every <img> gets phone-, tablet- and desktop-sized copies in WebP plus the
+  // original format, with width/height set. Templates can override `sizes`.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp", "auto"],
+    widths: [480, 800, 1200, 1920],
+    failOnError: true,
+    htmlOptions: {
+      imgAttributes: { loading: "lazy", decoding: "async", sizes: "(min-width: 900px) 50vw, 100vw" },
+    },
+  });
 
   eleventyConfig.addPassthroughCopy({ "src/images": "images", "src/assets": "assets"});
 
@@ -40,7 +52,8 @@ export default function (eleventyConfig) {
   // Turn runs of 2+ image-only paragraphs in article bodies into a photo grid.
   eleventyConfig.addTransform("photo-grids", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    return content.replace(/(?:<p>\s*<img [^>]*>\s*<\/p>\s*){2,}/g, (run) =>
+    // Images arrive here already wrapped in <picture> by the image plugin.
+    return content.replace(/(?:<p>\s*(?:<img [^>]*>|<picture>(?:(?!<\/picture>)[\s\S])*<\/picture>)\s*<\/p>\s*){2,}/g, (run) =>
       `<div class="photo-grid">${run.replace(/<\/?p>/g, "")}</div>\n`);
   });
 

@@ -1,4 +1,7 @@
+{#- donorboxLazy: load the form only when it scrolls near the screen (home page),
+    so visitors who never reach it skip ~1.3 MB of payment scripts. -#}
 <div class="donorbox">
-  <script src="https://donorbox.org/widget.js" paypalExpress="false"></script>
-  <iframe src="{{ site.donorbox }}" name="donorbox" allowpaymentrequest="allowpaymentrequest" seamless="seamless" frameborder="0" scrolling="no" height="900px" width="100%" style="width:100%;max-width:100%;min-width:100%;max-height:none!important" title="Donate to {{ site.name }}" allow="payment"></iframe>
+  <script src="https://donorbox.org/widget.js" paypalExpress="false"{% if donorboxLazy %} defer{% endif %}></script>
+  <iframe src="{{ site.donorbox }}" name="donorbox" allowpaymentrequest="allowpaymentrequest" seamless="seamless" frameborder="0" scrolling="no" height="900px" width="100%" style="width:100%;max-width:100%;min-width:100%;max-height:none!important" title="Donate to {{ site.name }}" allow="payment"{% if donorboxLazy %} loading="lazy"{% endif %}></iframe>
+  <p class="meta trust-line">Bountiful STEM Educational Foundation is a U.S. 501(c)(3) nonprofit. See our <a href="/resource-center/">IRS determination letter</a>, <a href="/governance-transparency/">governance and transparency</a>, and <a href="/donation-policy/">donation policy</a>.</p>
 </div>

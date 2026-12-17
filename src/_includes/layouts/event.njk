@@ -13,7 +13,7 @@ layout: base.njk
       </p>
     </div>
   </header>
-  {% if image %}<div class="container container-narrow article-image"><img src="{{ image }}" alt=""></div>{% endif %}
+  {% if image %}<div class="container container-narrow article-image"><img src="{{ image }}" alt="" loading="eager" sizes="(min-width: 900px) 860px, 100vw"></div>{% endif %}
   <div class="section section-flush-top">
     <div class="container container-narrow prose">
       {{ content | safe }}

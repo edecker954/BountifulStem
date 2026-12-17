@@ -19,17 +19,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needed to check out the "original" tag below
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - id: pages
         uses: actions/configure-pages@v5
-      - run: npm ci
-      # base_path is "/BountifulStem" on <user>.github.io and "" once a custom domain is set.
-      - run: npm run build
+
+      # Side-by-side preview while the team reviews the changes:
+      #   site root -> the site exactly as first migrated from WordPress (git tag "original")
+      #   /new/     -> the current code on main, with the review fixes applied
+      # To publish the improved version at the root instead, delete the "original" step
+      # and change the main build's output to _site and its prefix to base_path + "/".
+      - name: Build original version (site root)
+        run: |
+          git worktree add ../original original
+          cd ../original
+          npm ci
+          npx @11ty/eleventy --output="$GITHUB_WORKSPACE/_site"
         env:
+          # base_path is "/BountifulStem" on <user>.github.io and "" once a custom domain is set.
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+
+      - run: npm ci
+      - name: Build improved version (/new/)
+        run: npx @11ty/eleventy --output=_site/new
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/new/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

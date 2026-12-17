@@ -3,7 +3,7 @@
     {% if logosHeading %}<p class="logos-heading">{{ logosHeading }}</p>{% endif %}
     <ul class="logo-row">
       {%- for p in site.partners %}
-      <li><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></li>
+      <li><img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy" sizes="180px" eleventy:widths="180,360"></li>
       {%- endfor %}
     </ul>
   </div>

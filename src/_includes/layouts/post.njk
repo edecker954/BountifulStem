@@ -9,7 +9,7 @@ layout: base.njk
       <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time> · {{ content | readingTime }} min read</p>
     </div>
   </header>
-  {% if image %}<div class="container container-wide article-image"><img src="{{ image }}" alt="" fetchpriority="high"></div>{% endif %}
+  {% if image %}<div class="container container-wide article-image"><img src="{{ image }}" alt="" fetchpriority="high" loading="eager" sizes="(min-width: 1200px) 1200px, 100vw"></div>{% endif %}
   <div class="section section-flush-top">
     <div class="container container-narrow prose">
       {{ content | safe }}

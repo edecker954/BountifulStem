@@ -4,15 +4,15 @@ description: Bountiful STEM Educational Foundation establishes STEM Centers of E
 ---
 <section class="hero">
   <div class="hero-slides" aria-hidden="true">
-    <img src="/images/2026/10/home-slider1_.jpg" alt="" fetchpriority="high">
-    <img src="/images/2026/10/home-slider2_.jpg" alt="" loading="lazy">
-    <img src="/images/2026/10/home-slider3_.jpg" alt="" loading="lazy">
-    <img src="/images/2026/10/home-slider4_.jpg" alt="" loading="lazy">
+    <img src="/images/2026/10/home-slider1_.jpg" alt="" fetchpriority="high" loading="eager" sizes="100vw">
+    <img src="/images/2026/10/home-slider2_.jpg" alt="" loading="lazy" sizes="100vw">
+    <img src="/images/2026/10/home-slider3_.jpg" alt="" loading="lazy" sizes="100vw">
+    <img src="/images/2026/10/home-slider4_.jpg" alt="" loading="lazy" sizes="100vw">
   </div>
   <div class="container hero-inner">
     <p class="eyebrow eyebrow-light">Bountiful STEM Educational Foundation</p>
     <h1>Igniting young minds. <em>Shaping tomorrow’s innovators.</em></h1>
-    <p class="lede">Developing sustainable learning ecosystems to cultivate curiosity, inspire innovation, and prepare a diverse generation of students for tomorrow’s technology landscape.</p>
+    <p class="lede">We equip computer labs, train teachers, and run robotics programs for students in under-resourced schools in Ghana, Mozambique, and Utah.</p>
     <div class="btn-row">
       <a class="btn btn-accent" href="/donate/">Donate</a>
       <a class="btn btn-ghost-light" href="/about-us/">Who we are</a>
@@ -31,13 +31,13 @@ description: Bountiful STEM Educational Foundation establishes STEM Centers of E
       <h2>Shaping tomorrow’s innovators</h2>
       <p class="lede">Bountiful STEM Educational Foundation is leading efforts to establish STEM Centers of Excellence and expand education access across Ghana. We are delivering cutting-edge computational labs, mentoring pipelines, and practical robotics experiences to build solid foundations for future leadership.</p>
       <div class="region-stack">
-        <a class="region-card" href="/ghana/"><img src="/images/2026/10/Afr-1.jpg" alt="" loading="lazy"><div><h3>Ghana</h3><p>STEM Centers of Excellence, teacher development, and robotics competitions</p></div></a>
-        <a class="region-card" href="/mozambique-beira/"><img src="/images/2026/10/Afr-7.jpg" alt="" loading="lazy"><div><h3>Mozambique</h3><p>An Education Access Center in Beira</p></div></a>
-        <a class="region-card" href="/united-states/"><img src="/images/2026/10/img-7.jpg" alt="" loading="lazy"><div><h3>United States</h3><p>STEM camps and after-school programs in Utah</p></div></a>
+        <a class="region-card" href="/ghana/"><img src="/images/2026/10/Afr-1.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 60vw, 100vw"><div><h3>Ghana</h3><p>STEM Centers of Excellence, teacher development, and robotics competitions</p></div></a>
+        <a class="region-card" href="/mozambique-beira/"><img src="/images/2026/10/Afr-7.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 60vw, 100vw"><div><h3>Mozambique</h3><p>An Education Access Center in Beira</p></div></a>
+        <a class="region-card" href="/united-states/"><img src="/images/2026/10/img-7.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 60vw, 100vw"><div><h3>United States</h3><p>STEM camps and after-school programs in Utah</p></div></a>
       </div>
     </div>
     <div>
-      {% include "partials/donorbox.njk" %}
+      {% set donorboxLazy = true %}{% include "partials/donorbox.njk" %}
     </div>
   </div>
 </section>
@@ -110,8 +110,8 @@ description: Bountiful STEM Educational Foundation establishes STEM Centers of E
 
 <section class="section section-tight bg-warm">
   <div class="container bignum">
-    <span class="num">50.5k</span>
-    <p>Igniting young minds, empowering young innovators</p>
+    <span class="num">3,000+</span>
+    <p>students in Ghana’s Atiwa West District now learn with donated computers, STEM labs, and reading software</p>
   </div>
 </section>
 
@@ -123,12 +123,12 @@ description: Bountiful STEM Educational Foundation establishes STEM Centers of E
       <p class="lede">Discover how we are sparking curiosity, training tomorrow’s coders, and building high-performance robotics teams inside real classrooms and cutting-edge labs.</p>
     </div>
     <div class="gallery">
-      <img src="/images/2026/10/gallary1_.jpg" alt="" loading="lazy">
-      <img src="/images/2026/10/gallary-2_.jpg" alt="" loading="lazy">
-      <img src="/images/2026/10/gallary-3_.jpg" alt="" loading="lazy">
-      <img src="/images/2026/10/gallary-4_.jpg" alt="" loading="lazy">
-      <img src="/images/2026/10/gallary-5_.jpg" alt="" loading="lazy">
-      <img src="/images/2026/10/gallary-6_.jpg" alt="" loading="lazy">
+      <img src="/images/2026/10/gallary1_.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 33vw, 50vw">
+      <img src="/images/2026/10/gallary-2_.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 33vw, 50vw">
+      <img src="/images/2026/10/gallary-3_.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 33vw, 50vw">
+      <img src="/images/2026/10/gallary-4_.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 33vw, 50vw">
+      <img src="/images/2026/10/gallary-5_.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 33vw, 50vw">
+      <img src="/images/2026/10/gallary-6_.jpg" alt="" loading="lazy" sizes="(min-width: 900px) 33vw, 50vw">
     </div>
   </div>
 </section>

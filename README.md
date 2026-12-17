@@ -61,12 +61,21 @@ npm start        # preview at http://localhost:8080 with live reload
 npm run build    # output in _site/
 ```
 
+## Side-by-side preview (temporary)
+
+While the review changes are being checked, the deploy publishes two versions:
+
+- **Site root**: the site exactly as first migrated from WordPress, built from the git tag `original`.
+- **`/new/`**: the current code on `main`, with the review fixes applied.
+
+To compare what changed, see [`original...main`](https://github.com/edecker954/BountifulStem/compare/original...main). To publish the improved version at the root, remove the "Build original version" step in `.github/workflows/deploy.yml` and build `main` to `_site` with the prefix `base_path + "/"`.
+
 ## Hosting and domain
 
 1. In the GitHub repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. The site is first published at `https://<owner>.github.io/BountifulStem/`. Links work there automatically: the workflow sets the path prefix from the Pages configuration.
 3. To move `bountifulstem.org` off WordPress:
    - **Settings → Pages → Custom domain**: enter `bountifulstem.org` and save.
-   - At the DNS provider (currently Hostinger), point the apex domain to GitHub Pages with `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and `AAAA` records `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`). Add a `CNAME` record for `www` pointing to `<owner>.github.io`.
+   - At the DNS provider (currently Microsoft 365; leave the email records untouched), point the apex domain to GitHub Pages with `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and `AAAA` records `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`). Add a `CNAME` record for `www` pointing to `<owner>.github.io`.
    - Once DNS has propagated, tick **Enforce HTTPS**, then re-run the deploy workflow so links drop the `/BountifulStem/` prefix.
 4. Keep the WordPress hosting until the new site is confirmed working on the domain, and keep a WordPress backup.
